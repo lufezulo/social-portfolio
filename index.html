@@ -86,8 +86,9 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--volt)}
 .st small{font:600 11px Inter,sans-serif;opacity:.9}.st.info{background:var(--or);color:var(--ink)}.st.info b{font:900 clamp(24px,2.6vw,32px)/1 var(--disp)}
 /* template kit */
 .kit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.kit div{aspect-ratio:4/5;border-radius:12px;display:flex;align-items:flex-end;padding:8px;font:900 12px/1.1 var(--disp);background:var(--ink);color:var(--cr)}
-.kit div:nth-child(2){background:var(--cr);color:var(--ink)}.kit div:nth-child(4){background:var(--volt);color:var(--ink)}
+.kit>div{aspect-ratio:4/5;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:10px;font:900 13px/1.1 var(--disp);background:var(--ink);color:var(--cr)}
+.kit small{font:600 11px Inter,sans-serif;opacity:.85}.kit b{font:900 clamp(20px,2.2vw,28px)/1 var(--disp)}
+.kit>div:nth-child(2){background:var(--cr);color:var(--ink)}.kit>div:nth-child(4){background:var(--volt);color:var(--ink)}
 /* email */
 .mail{background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;font-size:14px}
 .mail .hd{background:var(--ink);color:var(--cr);padding:12px 16px;font-weight:600}
@@ -121,7 +122,7 @@ td.tm{white-space:nowrap;font-weight:600}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:17px;font-weight:500}
 @media(max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.w4{grid-column:span 2}.h2{grid-row:auto}}
 @media(max-width:720px){.hero,.foot .wrap{grid-template-columns:1fr}}
-@media(max-width:600px){.strip{grid-auto-rows:260px}.ph{padding:10px;border-radius:16px;border-width:3px}.lu{font-size:9px;gap:2px}.lu div span:last-child{display:none}.ph small{font-size:10px}.ball{width:36px;height:36px}.ball::after{width:14px;height:14px}.bento{grid-template-columns:1fr}.w2,.w4{grid-column:auto}.c{padding:24px}.kit{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.strip{grid-auto-rows:260px}.ph{padding:10px;border-radius:16px;border-width:3px}.lu{font-size:9px;gap:2px}.lu div span:last-child{display:none}.ph small{font-size:10px}.ball{width:36px;height:36px}.ball::after{width:14px;height:14px}.bento{grid-template-columns:1fr}.w2,.w4{grid-column:auto}.c{padding:24px}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.kit>div:first-child{grid-column:span 2;aspect-ratio:16/9}
   .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid rgba(246,237,225,.2)}.stack td{border:0;padding:2px 0}}
 @media(prefers-reduced-motion:no-preference){.ph{transition:transform .4s ease}.fan:hover .ph1{transform:translateY(-50%) rotate(-12deg) translateX(-8px)}.fan:hover .ph3{transform:translateY(-50%) rotate(12deg) translateX(8px)}}
 </style>
@@ -182,7 +183,13 @@ td.tm{white-space:nowrap;font-weight:600}
         <span class="tag">Concept</span>
         <h3>Matchday kit concept</h3>
         <p>A full template set for a women's soccer club so the crew can post in seconds.</p>
-        <div class="kit" aria-hidden="true"><div class="pic" style="--img:url(img/huddle.jpg)"><span>Lineup</span></div><div>Kick-off</div><div class="pic" style="--img:url(img/goal.jpg);--pos:45% 40%"><span>Goal</span></div><div>Half time</div><div>Full time</div></div>
+        <div class="kit" aria-label="Five matchday templates">
+          <div class="pic" style="--img:url(img/huddle.jpg)"><small>Starting XI</small><span>Lineup</span></div>
+          <div><small>Tonight</small><b>7:00<br>PM</b><span>Kick-off</span></div>
+          <div class="pic" style="--img:url(img/goal.jpg);--pos:45% 40%"><small>67'</small><span>Goal</span></div>
+          <div><small>HT</small><b>1–0</b><span>Half time</span></div>
+          <div><small>FT</small><b>2–1</b><span>Full time</span></div>
+        </div>
       </article>
 
       <article class="c vo">
