@@ -80,10 +80,16 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--volt)}
 .r.ink .stat{color:var(--volt)}
 @media(max-width:960px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.rgrid{grid-template-columns:1fr}.r{padding:24px}}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.shot{aspect-ratio:9/16;border-radius:12px;background:#fff var(--img) top center/cover no-repeat;transition:background-position 2.4s ease}
+.shot:hover{background-position:bottom center}
+.lk{color:var(--volt);font-weight:600;align-self:flex-start;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:600px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.shot{transition:none}}
 /* mini stories strip */
 .strip{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(300px,1fr);gap:12px}
 .st{min-height:0;justify-content:space-between;border-radius:16px;padding:12px;display:flex;flex-direction:column;font:700 15px/1.2 var(--disp)}
-.st small{font:600 11px Inter,sans-serif;opacity:.9}.st.info{background:var(--or);color:var(--ink)}.st.info b{font:900 clamp(24px,2.6vw,32px)/1 var(--disp)}
+.st small{font:600 11px Inter,sans-serif;opacity:.9}.st.info{background:var(--or);color:var(--ink)}.st.poster{background:var(--volt);color:var(--ink)}.st.poster b{font:900 clamp(28px,3.2vw,44px)/.95 var(--disp);letter-spacing:-.02em}.st.info b{font:900 clamp(24px,2.6vw,32px)/1 var(--disp)}
 /* template kit */
 .kit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .kit>div{aspect-ratio:4/5;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:10px;font:900 13px/1.1 var(--disp);background:var(--ink);color:var(--cr)}
@@ -131,7 +137,7 @@ td.tm{white-space:nowrap;font-weight:600}
 
 <nav aria-label="Main">
   <div class="d">Luisa Zuniga</div>
-  <div class="links"><a href="#rt">Results</a><a href="#work">Work</a><a href="#matchday">Matchday</a><a href="#email">Email</a><a href="#press">Press</a><a href="#crew">Crew</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#rt">Results</a><a href="#work">Work</a><a href="#retail">Retail</a><a href="#matchday">Matchday</a><a href="#email">Email</a><a href="#press">Press</a><a href="#crew">Crew</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="band hero">
@@ -172,8 +178,8 @@ td.tm{white-space:nowrap;font-weight:600}
         <p>Real-time stories, photos and short-form video from one of the world's largest weekly car-free sports events, before, during and after each event.</p>
         <div class="strip" aria-label="Sample Ciclovía story frames">
           <div class="st pic" style="--img:url(img/ciclovia.jpg)"><small>Live · 7:05 AM</small><span>Route is open</span></div>
-          <div class="st pic" style="--img:url(img/ciclovia.jpg);--size:auto 200%;--pos:40% 88%"><small>Spotlight</small><span>Rider of the week</span></div>
-          <div class="st pic" style="--img:url(img/ciclovia.jpg);--size:auto 200%;--pos:66% 92%"><small>Calle 26</small><span>Family Sunday</span></div>
+          <div class="st pic" style="--img:url(img/rider.jpg);--pos:center 40%"><small>Spotlight</small><span>Rider of the week</span></div>
+          <div class="st poster"><small>Billboard</small><b>La calle<br>es tuya.</b><span>Every Sunday</span></div>
           <div class="st info"><small>Every Sunday</small><b>7 AM<br>to 2 PM</b><span>See you on the route</span></div>
         </div>
         <div class="meta"><span>Stories</span><span>Reels</span><span>Photography</span><span>Billboards</span></div>
@@ -204,6 +210,20 @@ td.tm{white-space:nowrap;font-weight:600}
         <h3>Tribu Clothes</h3>
         <div class="ph-img fill" style="--img:url(img/tribu.jpg);--pos:center 35%" role="img" aria-label="Campaign photo: two women walking in Cartagena wearing the brand"></div>
         <p>Brand refresh and feed direction for a Colombian women's clothing brand.</p>
+      </article>
+
+      <article class="c ink w4" id="retail">
+        <span class="tag">Campaign web design</span>
+        <h3>Warehouse One and Bootlegger seasonal campaigns</h3>
+        <p>Weekly homepage takeovers, promo graphics, photo edits and short video for Black Friday, Holideals and holiday drops, designed in Figma and built in Salesforce, tested and tuned with A/B data.</p>
+        <div class="shots" aria-label="Four Warehouse One holiday campaign homepages">
+          <div class="shot" style="--img:url(img/wh1-unwrap.jpg)" role="img" aria-label="Unwrap the Season homepage"></div>
+          <div class="shot" style="--img:url(img/wh1-blackfriday.jpg)" role="img" aria-label="Black Friday homepage"></div>
+          <div class="shot" style="--img:url(img/wh1-holideals.jpg)" role="img" aria-label="Holideals daily deals homepage"></div>
+          <div class="shot" style="--img:url(img/wh1-holidays.jpg)" role="img" aria-label="Happy Holidays homepage"></div>
+        </div>
+        <div class="meta"><span>Homepages</span><span>Promo graphics</span><span>Video</span><span>A/B testing</span><span>+20% revenue</span></div>
+        <a class="lk" href="https://portolio-archive.netlify.app/warehouse-one.html">See the full case study</a>
       </article>
 
       <article class="c w2" id="email">
