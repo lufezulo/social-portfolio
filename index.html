@@ -68,7 +68,7 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--volt)}
 .meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:600;margin-top:auto}
 .meta span{border:1.5px solid currentColor;border-radius:999px;padding:2px 10px}
 .stat{font-family:var(--disp);font-weight:900;font-size:clamp(48px,6vw,72px);line-height:1}
-.pic{background:#000 var(--img) var(--pos,center)/cover no-repeat!important;color:#fff!important;overflow:hidden}
+.pic{background:#000 var(--img) var(--pos,center)/var(--size,cover) no-repeat!important;color:#fff!important;overflow:hidden}
 .pic::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 50%,rgba(0,0,0,.8) 100%)}
 .pic>*{position:relative}.ph.pic{justify-content:space-between}
 .ph2.pic .d span{color:var(--or)}
@@ -81,9 +81,9 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--volt)}
 @media(max-width:960px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.rgrid{grid-template-columns:1fr}.r{padding:24px}}
 /* mini stories strip */
-.strip{flex:1;align-items:stretch;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
-.st{flex:0 0 150px;min-height:260px;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font:700 13px/1.2 var(--disp);scroll-snap-align:start}
-.st:nth-child(3){background:var(--or);color:var(--ink)}.st:nth-child(4){background:var(--volt);color:var(--ink)}.st:nth-child(5){background:var(--cr);color:var(--ink)}
+.strip{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.st{min-height:260px;justify-content:space-between;border-radius:16px;padding:12px;display:flex;flex-direction:column;font:700 15px/1.2 var(--disp)}
+.st small{font:600 11px Inter,sans-serif;opacity:.9}.st.info{background:var(--or);color:var(--ink)}.st.info b{font:900 clamp(24px,2.6vw,32px)/1 var(--disp)}
 /* template kit */
 .kit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .kit div{aspect-ratio:4/5;border-radius:12px;display:flex;align-items:flex-end;padding:8px;font:900 12px/1.1 var(--disp);background:var(--ink);color:var(--cr)}
@@ -121,7 +121,7 @@ td.tm{white-space:nowrap;font-weight:600}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:17px;font-weight:500}
 @media(max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.w4{grid-column:span 2}.h2{grid-row:auto}}
 @media(max-width:720px){.hero,.foot .wrap{grid-template-columns:1fr}}
-@media(max-width:600px){.ph{padding:10px;border-radius:16px;border-width:3px}.lu{font-size:9px;gap:2px}.lu div span:last-child{display:none}.ph small{font-size:10px}.ball{width:36px;height:36px}.ball::after{width:14px;height:14px}.bento{grid-template-columns:1fr}.w2,.w4{grid-column:auto}.c{padding:24px}.kit{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.ph{padding:10px;border-radius:16px;border-width:3px}.lu{font-size:9px;gap:2px}.lu div span:last-child{display:none}.ph small{font-size:10px}.ball{width:36px;height:36px}.ball::after{width:14px;height:14px}.bento{grid-template-columns:1fr}.w2,.w4{grid-column:auto}.c{padding:24px}.kit{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid rgba(246,237,225,.2)}.stack td{border:0;padding:2px 0}}
 @media(prefers-reduced-motion:no-preference){.ph{transition:transform .4s ease}.fan:hover .ph1{transform:translateY(-50%) rotate(-12deg) translateX(-8px)}.fan:hover .ph3{transform:translateY(-50%) rotate(12deg) translateX(8px)}}
 </style>
@@ -169,8 +169,11 @@ td.tm{white-space:nowrap;font-weight:600}
         <span class="tag">Live sports coverage</span>
         <h3>Ciclovía de Bogotá, every Sunday</h3>
         <p>Real-time stories, photos and short-form video from one of the world's largest weekly car-free sports events, before, during and after each event.</p>
-        <div class="strip" aria-label="Sample story frames">
-          <div class="st pic" style="--img:url(img/ciclovia.jpg)"><span>Route is open</span></div><div class="st pic" style="--img:url(img/ciclovia.jpg);--pos:30% 75%"><span>Live from Calle 26</span></div><div class="st">Rider of the week</div><div class="st">Kids' race</div><div class="st">See you Sunday</div>
+        <div class="strip" aria-label="Sample Ciclovía story frames">
+          <div class="st pic" style="--img:url(img/ciclovia.jpg)"><small>Live · 7:05 AM</small><span>Route is open</span></div>
+          <div class="st pic" style="--img:url(img/ciclovia.jpg);--size:auto 170%;--pos:40% 85%"><small>Spotlight</small><span>Rider of the week</span></div>
+          <div class="st pic" style="--img:url(img/ciclovia.jpg);--size:auto 170%;--pos:66% 88%"><small>Calle 26</small><span>Family Sunday</span></div>
+          <div class="st info"><small>Every Sunday</small><b>7 AM<br>to 2 PM</b><span>See you on the route</span></div>
         </div>
         <div class="meta"><span>Stories</span><span>Reels</span><span>Photography</span><span>Billboards</span></div>
       </article>
