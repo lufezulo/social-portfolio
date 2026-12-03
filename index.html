@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luisa Zuniga Social Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, game-day energy, tidy like a club media kit.
+   IDEA: a matchday content kit — every block is a piece she'd post.
+   PICTURE: a fan of three vertical stories (lineup, goal, full time).
+   COLOUR and TYPE: ink #16120F, flare orange #FF5B1F, volt #D9F53C, warm cream #F6EDE1; Archivo 900 + Inter.
+   LAYOUT: hero poster, then a bento grid of work, tools strip, contact band. */
+:root{--disp:Archivo,'Arial Black',Inter,sans-serif;color-scheme:light dark;--ink:#16120F;--or:#FF5B1F;--or-d:#C8380A;--volt:#D9F53C;--cr:#F6EDE1;--cr2:#EADCC9;
+  --bg:light-dark(#F6EDE1,#16120F);--tx:light-dark(#16120F,#F6EDE1);--card:light-dark(#FFFFFF,#231D18);--mut:light-dark(#4A4038,#CFC3B4);--r:24px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.d{font-family:Archivo,Inter,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:16px max(5vw,16px);background:var(--ink);color:var(--cr)}
+nav .d{font-size:20px}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+nav .links a{text-decoration:none;padding:8px 0}
+nav .links a:hover,nav .links a:focus-visible{color:var(--volt)}
+.hero{background:var(--ink);color:var(--cr);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,88px)}
+.hero h1 span{color:var(--or)}
+.hero p{font-size:18px;max-width:34em;color:#E9DDCD;margin:24px 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--or);color:var(--ink)}.btn.s{border:2px solid var(--cr);color:var(--cr)}
+.btn:focus-visible{outline:3px solid var(--volt);outline-offset:3px}
+.note{font-size:13px;color:#BFB2A2;margin-top:24px}
+/* phones */
+.fan{position:relative;height:clamp(380px,42vw,520px)}
+.ph{position:absolute;top:50%;width:min(30%,200px);aspect-ratio:9/16;border-radius:24px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 48px rgba(0,0,0,.45);border:4px solid #000}
+.ph small{font:600 12px Inter;letter-spacing:.02em}
+.ph .d{font-size:clamp(22px,2.6vw,34px)}
+.ph1{left:2%;transform:translateY(-50%) rotate(-8deg);background:var(--cr);color:var(--ink)}
+.ph2{left:35%;transform:translateY(-54%);background:var(--or);color:var(--ink);z-index:2}
+.ph3{right:2%;transform:translateY(-50%) rotate(8deg);background:var(--volt);color:var(--ink)}
+.lu{display:grid;gap:4px;font-size:12px;font-weight:600}
+.lu div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(22,18,15,.25);padding-bottom:2px}
+.score{font-family:var(--disp);font-weight:900;font-size:clamp(40px,5vw,64px);line-height:1}
+.ball{width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.ball::after{content:"";width:22px;height:22px;background:var(--or);clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+/* section heads */
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.sh h2{font-size:clamp(32px,4.4vw,52px)}
+.sh p{margin:0;max-width:30em;color:var(--mut)}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.c{border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:16px;background:var(--card)}
+.c h3{font-size:clamp(24px,2.4vw,32px)}
+.c p{margin:0}
+.tag{display:inline-flex;align-self:flex-start;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--ink);color:var(--cr)}
+.w2{grid-column:span 2}.w4{grid-column:span 4}.h2{grid-row:span 2}
+.c.ink{background:var(--ink);color:var(--cr)}.c.ink .tag{background:var(--volt);color:var(--ink)}
+.c.or{background:var(--or);color:var(--ink)}
+.c.vo{background:var(--volt);color:var(--ink)}
+.c.cr{background:var(--cr2);color:var(--ink)}
+.c.or .tag,.c.vo .tag,.c.cr .tag{background:var(--ink);color:var(--cr)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:600;margin-top:auto}
+.meta span{border:1.5px solid currentColor;border-radius:999px;padding:2px 10px}
+.stat{font-family:var(--disp);font-weight:900;font-size:clamp(48px,6vw,72px);line-height:1}
+.pic{background:#000 var(--img) var(--pos,center)/cover no-repeat!important;color:#fff!important;overflow:hidden}
+.pic::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 50%,rgba(0,0,0,.8) 100%)}
+.pic>*{position:relative}.ph.pic{justify-content:space-between}
+.ph2.pic .d span{color:var(--or)}
+.st.pic,.kit .pic{position:relative}.st.pic::before{z-index:0}.st.pic{isolation:isolate}
+.res{padding-bottom:0}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.r{border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:16px}
+.r p{margin:0}.r.or{background:var(--or);color:var(--ink)}.r.ink{background:var(--ink);color:var(--cr)}.r.vo{background:var(--volt);color:var(--ink)}.r.cr{background:var(--cr2);color:var(--ink)}
+.r.ink .stat{color:var(--volt)}
+@media(max-width:960px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rgrid{grid-template-columns:1fr}.r{padding:24px}}
+/* mini stories strip */
+.strip{flex:1;align-items:stretch;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.st{flex:0 0 150px;min-height:260px;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font:700 13px/1.2 var(--disp);scroll-snap-align:start}
+.st:nth-child(3){background:var(--or);color:var(--ink)}.st:nth-child(4){background:var(--volt);color:var(--ink)}.st:nth-child(5){background:var(--cr);color:var(--ink)}
+/* template kit */
+.kit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.kit div{aspect-ratio:4/5;border-radius:12px;display:flex;align-items:flex-end;padding:8px;font:900 12px/1.1 var(--disp);background:var(--ink);color:var(--cr)}
+.kit div:nth-child(2){background:var(--cr);color:var(--ink)}.kit div:nth-child(4){background:var(--volt);color:var(--ink)}
+/* email */
+.mail{background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;font-size:14px}
+.mail .hd{background:var(--ink);color:var(--cr);padding:12px 16px;font-weight:600}
+.mail .bd{padding:16px;display:grid;gap:8px}
+.mail .im{min-height:180px;border-radius:12px;background:var(--img) center/cover no-repeat}
+.mail .cta{justify-self:start;background:var(--ink);color:var(--cr);border-radius:999px;padding:6px 16px;font-weight:600}
+/* press */
+.doc{background:#fff;color:var(--ink);border-radius:16px;padding:24px;font-size:14px;display:grid;gap:8px}
+.doc b{font-size:12px;letter-spacing:.04em}
+.doc .t{font:900 18px/1.15 var(--disp)}
+.doc .ln{height:8px;border-radius:4px;background:#E4D8C8}
+/* shot list */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid rgba(246,237,225,.2);vertical-align:top}
+th{font-weight:600;color:var(--volt)}
+td.tm{white-space:nowrap;font-weight:600}
+/* grid of posts */
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ig{grid-template-rows:auto}.ig i{aspect-ratio:1;border-radius:8px;background:url(img/tribu.jpg) var(--x) var(--y)/300% 200% no-repeat}
+.ph-img{aspect-ratio:4/3;border-radius:16px;background:var(--img) var(--pos,center)/cover no-repeat}
+.ph-img.fill{aspect-ratio:auto;flex:1;min-height:220px}
+.c>.mail,.c>.doc{flex:1}
+.mail{display:flex;flex-direction:column}.mail .bd{flex:1;grid-template-rows:1fr auto auto}
+.doc{grid-template-rows:1fr auto auto auto auto auto}.doc .ph-img.wide{aspect-ratio:auto;min-height:180px}.ph-img.wide{aspect-ratio:16/9;border-radius:12px}
+/* tools */
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{padding:8px 16px;border-radius:999px;background:var(--card);font-weight:500;font-size:15px}
+.foot{background:var(--or);color:var(--ink)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.foot h2{font-size:clamp(40px,6vw,72px)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:17px;font-weight:500}
+@media(max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.w4{grid-column:span 2}.h2{grid-row:auto}}
+@media(max-width:720px){.hero,.foot .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.ph{padding:10px;border-radius:16px;border-width:3px}.lu{font-size:9px;gap:2px}.lu div span:last-child{display:none}.ph small{font-size:10px}.ball{width:36px;height:36px}.ball::after{width:14px;height:14px}.bento{grid-template-columns:1fr}.w2,.w4{grid-column:auto}.c{padding:24px}.kit{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid rgba(246,237,225,.2)}.stack td{border:0;padding:2px 0}}
+@media(prefers-reduced-motion:no-preference){.ph{transition:transform .4s ease}.fan:hover .ph1{transform:translateY(-50%) rotate(-12deg) translateX(-8px)}.fan:hover .ph3{transform:translateY(-50%) rotate(12deg) translateX(8px)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="d">Luisa Zuniga</div>
+  <div class="links"><a href="#rt">Results</a><a href="#work">Work</a><a href="#matchday">Matchday</a><a href="#email">Email</a><a href="#press">Press</a><a href="#crew">Crew</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="band hero">
+  <div>
+    <h1>Social, video and stories that <span>get fans in the stands.</span></h1>
+    <p>I'm a social media, content and communications specialist in Winnipeg. I plan the calendar, shoot and edit the reel, design the graphic, send the email and write the press release, and I lead the crew that helps make it happen.</p>
+    <div class="btns"><a class="btn p" href="#work">See the work</a><a class="btn s" href="#contact">Get in touch</a></div>
+    <div class="note">Matchday stories and kit are concept work. Some visuals are AI-assisted mockups.</div>
+  </div>
+  <div class="fan" aria-label="Three sample matchday stories: starting lineup, goal and full time">
+    <div class="ph ph1 pic" style="--img:url(img/huddle.jpg)"><small>Tonight · 7 PM</small><div class="d">Game day</div></div>
+    <div class="ph ph2 pic" style="--img:url(img/goal.jpg)"><small>67'</small><div class="d">GOAL!<br><span>Reyes</span></div></div>
+    <div class="ph ph3"><small>Full time</small><div class="score">2–1</div><div class="d">Three points at home</div></div>
+  </div>
+</header>
+
+<main>
+<section class="band res" aria-labelledby="rt">
+  <div class="wrap">
+    <div class="sh"><h2 id="rt">Results</h2><p>Numbers from real campaigns and launches I worked on.</p></div>
+    <div class="rgrid">
+      <div class="r or"><div class="stat">+20%</div><p>Revenue for Warehouse One and Bootlegger after content and campaign changes.</p></div>
+      <div class="r ink"><div class="stat">+15%</div><p>Engagement on the same retail brands, alongside +12% conversion.</p></div>
+      <div class="r vo"><div class="stat">+32%</div><p>User growth in the first 2 weeks of the Supercrew integrations launch.</p></div>
+      <div class="r cr"><div class="stat">100+</div><p>Junior designers trained and mentored through reviews and feedback.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sh"><h2>Selected work</h2><p>Live coverage, templates, campaigns and press, built to one brand voice and shipped on deadline.</p></div>
+    <div class="bento">
+
+      <article class="c ink w2 h2">
+        <span class="tag">Live sports coverage</span>
+        <h3>Ciclovía de Bogotá, every Sunday</h3>
+        <p>Real-time stories, photos and short-form video from one of the world's largest weekly car-free sports events, before, during and after each event.</p>
+        <div class="strip" aria-label="Sample story frames">
+          <div class="st pic" style="--img:url(img/ciclovia.jpg)"><span>Route is open</span></div><div class="st pic" style="--img:url(img/ciclovia.jpg);--pos:30% 75%"><span>Live from Calle 26</span></div><div class="st">Rider of the week</div><div class="st">Kids' race</div><div class="st">See you Sunday</div>
+        </div>
+        <div class="meta"><span>Stories</span><span>Reels</span><span>Photography</span><span>Billboards</span></div>
+      </article>
+
+      <article class="c or w2" id="matchday">
+        <span class="tag">Concept</span>
+        <h3>Matchday kit concept</h3>
+        <p>A full template set for a women's soccer club so the crew can post in seconds.</p>
+        <div class="kit" aria-hidden="true"><div class="pic" style="--img:url(img/huddle.jpg)"><span>Lineup</span></div><div>Kick-off</div><div class="pic" style="--img:url(img/goal.jpg);--pos:45% 40%"><span>Goal</span></div><div>Half time</div><div>Full time</div></div>
+      </article>
+
+      <article class="c vo">
+        <span class="tag">Brand launch</span>
+        <h3>Supercrew rebrand</h3>
+        <div class="ph-img fill" style="--img:url(img/supercrew.jpg);--pos:60% 30%" role="img" aria-label="Launch campaign photo: site manager checking the app at sunrise"></div>
+        <p>Launch creative, announcement copy and brand rollout for the ConstructionClock to Supercrew rebrand.</p>
+      </article>
+
+      <article class="c cr">
+        <span class="tag">Brand &amp; social</span>
+        <h3>Tribu Clothes</h3>
+        <div class="ph-img fill" style="--img:url(img/tribu.jpg);--pos:center 35%" role="img" aria-label="Campaign photo: two women walking in Cartagena wearing the brand"></div>
+        <p>Brand refresh and feed direction for a Colombian women's clothing brand.</p>
+      </article>
+
+      <article class="c w2" id="email">
+        <span class="tag">Email marketing</span>
+        <h3>Drops, sales and on-sale emails</h3>
+        <p>Segmented campaigns and automated journeys from CRM data for Warehouse One and Bootlegger, with content changes that lifted revenue 20%.</p>
+        <div class="mail" aria-label="Sample email">
+          <div class="hd">Your early access starts now</div>
+          <div class="bd"><div class="im" style="--img:url(img/denim.jpg)"></div><strong>Members get first pick, 24 hours before everyone else.</strong><span class="cta">Shop</span></div>
+        </div>
+      </article>
+
+      <article class="c cr w2" id="press">
+        <span class="tag">Media relations</span>
+        <h3>Press releases and announcements</h3>
+        <p>Releases, media advisories and talking points, written for the reporter's deadline.</p>
+        <div class="doc" aria-label="Sample press release">
+          <div class="ph-img wide" style="--img:url(img/press.jpg)" role="img" aria-label="Press conference photo: new signing holding her jersey"></div>
+          <b>FOR IMMEDIATE RELEASE</b>
+          <div class="t">Club announces first signing ahead of inaugural season</div>
+          <div class="ln"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div>
+        </div>
+      </article>
+
+      <article class="c ink w4" id="crew">
+        <span class="tag">Leading the crew</span>
+        <h3>Matchday shot list</h3>
+        <p>How I brief interns and freelance photographers and videographers so nothing gets missed.</p>
+        <table class="stack">
+          <thead><tr><th>Time</th><th>Shot</th><th>Owner</th><th>Channel</th></tr></thead>
+          <tbody>
+            <tr><td class="tm">T–3 h</td><td>Team bus arrival and locker room kits</td><td>Photographer</td><td>Instagram stories</td></tr>
+            <tr><td class="tm">T–1 h</td><td>Warm-up clips and fan arrivals</td><td>Videographer</td><td>TikTok, Reels</td></tr>
+            <tr><td class="tm">Live</td><td>Goals, saves and crowd reactions</td><td>Social intern</td><td>X, Instagram</td></tr>
+            <tr><td class="tm">FT + 30 min</td><td>Player of the match interview</td><td>Luisa</td><td>YouTube, newsletter</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="tl">
+  <div class="wrap">
+    <div class="sh"><h2 id="tl">Tools I use every day</h2></div>
+    <div class="tools">
+      <span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Illustrator</span><span>CapCut</span><span>Canva</span><span>Figma</span><span>Mailchimp</span><span>HubSpot</span><span>Klaviyo</span><span>Meta Business Suite</span><span>Sprout Social</span><span>Hootsuite</span><span>Later</span><span>GA4</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <h2>Let's get the thing done.</h2>
+    <ul>
+      <li>lufezulo07@gmail.com</li>
+      <li>204-698-0697</li>
+      <li>Winnipeg, MB</li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
